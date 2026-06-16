@@ -1,0 +1,106 @@
+/* =====================================================================
+   admin-theme.css — Tema visual limpio para el panel AdminLTE
+   Carga y Logística Tolima
+   Paleta consistente con las páginas públicas (azul #3B82F6 / índigo #6366F1).
+   Sólo refina estilos; el Dashboard mantiene su propio modo oscuro.
+   ===================================================================== */
+
+:root {
+    --cl-primary:  #3B82F6;
+    --cl-primary-d:#2563EB;
+    --cl-indigo:   #6366F1;
+    --cl-ink:      #1E293B;
+    --cl-muted:    #64748B;
+    --cl-line:     #E2E8F0;
+    --cl-bg:       #F1F5F9;
+    --cl-radius:   12px;
+}
+
+/* ── Fondo y tipografía base ───────────────────────────────────────── */
+body,
+.wrapper {
+    font-family: 'Inter', 'Source Sans Pro', -apple-system, Segoe UI, sans-serif;
+}
+.content-wrapper {
+    background-color: var(--cl-bg);
+}
+
+/* ── Encabezado de contenido ───────────────────────────────────────── */
+.content-header h1 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cl-ink);
+}
+
+/* ── Tarjetas ──────────────────────────────────────────────────────── */
+.card {
+    border: 1px solid var(--cl-line);
+    border-radius: var(--cl-radius);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+.card-header {
+    border-bottom: 1px solid var(--cl-line);
+    background: transparent;
+}
+.card-title {
+    font-weight: 600;
+    color: var(--cl-ink);
+}
+
+/* ── Botones ───────────────────────────────────────────────────────── */
+.btn {
+    border-radius: 9px;
+    font-weight: 500;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--cl-primary), var(--cl-indigo));
+    border: none;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, var(--cl-primary-d), #4f46e5);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+}
+.btn-warning { color: #fff; }
+
+/* ── Tablas ────────────────────────────────────────────────────────── */
+.table thead th,
+.table.thead-dark th,
+.table .thead-dark th {
+    background: #0F172A;
+    color: #E2E8F0;
+    border-color: #0F172A;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+.table td, .table th { vertical-align: middle; }
+.table-hover tbody tr:hover { background-color: rgba(59, 130, 246, 0.05); }
+
+/* ── Formularios ───────────────────────────────────────────────────── */
+.form-control {
+    border-radius: 9px;
+    border-color: #CBD5E1;
+}
+.form-control:focus {
+    border-color: var(--cl-primary);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.18);
+}
+
+/* ── Badges y alertas ──────────────────────────────────────────────── */
+.badge { border-radius: 7px; font-weight: 500; padding: 0.4em 0.7em; }
+.alert { border-radius: var(--cl-radius); border: none; }
+
+/* ── Modales ───────────────────────────────────────────────────────── */
+.modal-content { border: none; border-radius: 16px; overflow: hidden; }
+.modal-header.bg-primary {
+    background: linear-gradient(135deg, var(--cl-primary), var(--cl-indigo)) !important;
+}
+
+/* ── Paginación ────────────────────────────────────────────────────── */
+.page-item.active .page-link {
+    background-color: var(--cl-primary);
+    border-color: var(--cl-primary);
+}
+.page-link { color: var(--cl-primary-d); }

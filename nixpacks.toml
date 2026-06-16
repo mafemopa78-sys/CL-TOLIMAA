@@ -1,0 +1,31 @@
+# Configuración de build para Nixpacks (Railway / cualquier host compatible).
+# Incluye PHP 8.3 + extensiones, Composer y Node (para compilar los assets de Vite).
+
+[phases.setup]
+nixPkgs = [
+  "php83",
+  "php83Extensions.pdo",
+  "php83Extensions.pdo_mysql",
+  "php83Extensions.mbstring",
+  "php83Extensions.tokenizer",
+  "php83Extensions.xml",
+  "php83Extensions.ctype",
+  "php83Extensions.fileinfo",
+  "php83Extensions.bcmath",
+  "php83Extensions.curl",
+  "php83Extensions.openssl",
+  "composer",
+  "nodejs_20"
+]
+
+[phases.build]
+cmds = [
+  "composer install --no-dev --optimize-autoloader",
+  "npm ci",
+  "npm run build"
+]
+
+# En el arranque: corre migraciones (idempotente) y cachea config/vistas antes de servir.
+# Nota: NO se usa 'route:cache' porque hay rutas con closures (no son cacheables).
+[start]
+cmd = "php artisan migrate --force && php artisan config:cache && php artisan view:cache && php artisan serve --host=0.0.0.0 --port=$PORT"

@@ -1,0 +1,13 @@
+Comandos útiles
+================
+
+php artisan migrate:refresh  => elimina y vuelve a crear todas las tablas.
+php artisan db:seed          => crea todos los registros de seeders/DatabaseSeeder.php
+php artisan migrate:fresh --seed => recrea tablas + datos de demostración.
+php artisan serve            => levanta el servidor de desarrollo.
+
+Nota de seguridad:
+  Nunca guardes usuarios/contraseñas en archivos del repositorio.
+  Para configurar tu identidad de Git usa:
+    git config --global user.name  "TU-NOMBRE"
+    git config --global user.email "tu-correo@ejemplo.com"
